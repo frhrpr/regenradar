@@ -1,0 +1,68 @@
+:root {
+  --bg: #16181d;
+  --panel: #1d2027;
+  --line: #3a3f4b;
+  --text: #e8eaf0;
+  --muted: #9aa1b1;
+  --rain: #5a9bd3;
+  --accent: #8fb8ff;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; background: var(--bg); color: var(--text);
+  font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior: none;
+}
+body { display: flex; flex-direction: column; height: 100dvh; }
+#map { flex: 1 1 auto; min-height: 200px; background: #0e1014; }
+button {
+  font: inherit; color: var(--text); background: #2a2e37; border: 1px solid var(--line);
+  border-radius: 999px; cursor: pointer;
+}
+button:hover { background: #343945; }
+
+#map-buttons {
+  position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 10px; z-index: 1000;
+  display: flex; flex-direction: column; gap: 8px;
+}
+#map-buttons button { width: 42px; height: 42px; font-size: 20px; line-height: 1; box-shadow: 0 2px 6px #0008; }
+
+#panel {
+  flex: 0 0 auto; background: var(--panel); border-top: 1px solid var(--line);
+  padding: 10px 14px calc(8px + env(safe-area-inset-bottom));
+}
+#panel-head { display: flex; align-items: center; gap: 12px; }
+#btn-play { width: 40px; height: 40px; font-size: 16px; flex: none; }
+#frame-time { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#frame-kind { color: var(--muted); font-size: 13px; flex: 1; }
+#btn-now { padding: 6px 14px; }
+#slider { width: 100%; margin: 8px 0 2px; accent-color: var(--accent); }
+#summary { color: var(--muted); font-size: 13px; min-height: 1.35em; margin: 2px 0 4px; }
+
+#graph { position: relative; height: 150px; touch-action: pan-y; user-select: none; }
+#graph svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#graph .grid { stroke: var(--line); stroke-width: 1; }
+#graph .glabel { fill: var(--muted); font-size: 12px; }
+#graph .xlabel { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+#graph .area { fill: var(--rain); }
+#graph .nowline { stroke: var(--muted); stroke-dasharray: 3 3; }
+#graph .cursor { stroke: #fff; stroke-width: 1.5; }
+#graph .tip { fill: #2a2e37; stroke: var(--line); }
+#graph .tiptext { fill: var(--text); font-size: 12px; text-anchor: middle; font-variant-numeric: tabular-nums; }
+#graph .empty { fill: var(--muted); font-size: 13px; text-anchor: middle; }
+
+footer { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; margin-top: 4px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+
+.leaflet-container { background: #0e1014; }
+/* tone the green basemap down so the rain stands out (similar to Buienradar's dark mode) */
+.basemap { filter: saturate(0.35) brightness(0.55) contrast(1.1); }
+.leaflet-control-attribution { display: none; }
+.home-dot {
+  width: 14px; height: 14px; border-radius: 50%; background: #ffd54a; border: 2px solid #111;
+  box-shadow: 0 0 0 2px #ffd54a88;
+}
+
+@media (min-width: 900px) {
+  #graph { height: 170px; }
+}

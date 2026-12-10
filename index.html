@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Regenradar</title>
+  <meta name="theme-color" content="#16181d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="map-buttons">
+    <button id="btn-home" title="Terug naar thuislocatie">⌂</button>
+    <button id="btn-gps" title="Mijn locatie">◎</button>
+  </div>
+
+  <section id="panel">
+    <div id="panel-head">
+      <button id="btn-play" aria-label="Afspelen">▶</button>
+      <div id="frame-time">--:--</div>
+      <div id="frame-kind"></div>
+      <button id="btn-now">Nu</button>
+    </div>
+    <input id="slider" type="range" min="0" max="0" value="0" aria-label="Tijd">
+    <div id="summary"></div>
+    <div id="graph"></div>
+    <footer>
+      <span id="place"></span>
+      <span>Data: <a href="https://www.buienradar.nl" target="_blank" rel="noopener">Buienradar</a> · kaart © Buienradar, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a></span>
+    </footer>
+  </section>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
